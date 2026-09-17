@@ -49,12 +49,19 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino 
 .chart-outer { width:100%; max-width:720px; }
 .ratio-box { position:relative; width:100%; }
 .chart-card { position:absolute; inset:0; background:#fff; border-radius:14px; padding:28px 32px 16px; display:flex; flex-direction:column; box-shadow:0 2px 32px rgba(155,142,232,0.14); }
+.ratio-box.table-mode { padding-bottom:0!important; display:grid; }
+.ratio-box.table-mode::before { content:""; grid-area:1/1; width:100%; padding-bottom:var(--ratio-pad,75%); }
+.ratio-box.table-mode .chart-card { position:relative; inset:auto; grid-area:1/1; min-height:0; }
+.ratio-box.table-mode .canvas-wrap { flex:none; min-height:0; }
+.ratio-box.table-mode .info-table-wrap { position:relative; inset:auto; overflow:visible; }
+.ratio-box.table-mode .info-table-box { flex:none; min-height:0; overflow:visible; }
 .chart-title { font-size:18px; font-weight:700; color:#111; text-align:center; margin-bottom:4px; flex-shrink:0; }
 .chart-sub { font-size:12px; color:#999; text-align:center; margin-bottom:12px; flex-shrink:0; }
 .canvas-wrap { flex:1; position:relative; min-height:0; }
 .canvas-wrap canvas { position:absolute; inset:0; }
 .extra-legend { flex-shrink:0; margin-top:6px; }
-.chart-footer { flex-shrink:0; display:flex; justify-content:flex-end; padding-top:8px; margin-top:6px; border-top:0.5px solid #eee; }
+.chart-footer { flex-shrink:0; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding-top:8px; margin-top:6px; border-top:0.5px solid #eee; }
+.note-line { min-width:0; flex:1; font-size:11px; color:#999; line-height:1.8; text-align:left; }
 .source-block { text-align:right; line-height:1.8; }
 .source-line { font-size:11px; color:#999; }
 .brand-line   { font-size:11px; color:#999; }
@@ -104,28 +111,62 @@ input:focus,select:focus { border-color:#9b8ee8; box-shadow:0 0 0 2px rgba(155,1
 .add-ser { background:linear-gradient(120deg,#b8aff0,#e0b8d8); border:none; border-radius:8px; color:#fff; font-size:11px; padding:5px 14px; cursor:pointer; margin-top:4px; }
 
 /* ── INFO TABLE ───────────────────────────────── */
-.info-table-wrap { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
-.info-table-box { flex:1; min-height:0; overflow:auto; border-bottom:0.5px solid #dfe7f3; }
-.info-table { width:100%; border-collapse:separate; border-spacing:0; font-size:12px; color:#244a7f; table-layout:fixed; }
-.info-table thead th { background:#5d84c8; color:#fff; padding:10px 12px; text-align:left; font-size:12px; font-weight:700; border:none; position:sticky; top:0; z-index:1; }
+.info-table-wrap { position:absolute; inset:0; min-height:0; display:flex; flex-direction:column; overflow:visible; }
+.info-table-box { flex:1; min-height:0; overflow:visible; border-bottom:0.5px solid rgba(155,142,232,0.22); }
+.info-table { width:100%; border-collapse:separate; border-spacing:0; font-size:12px; color:#3a3670; table-layout:fixed; }
+.info-table thead th { background:#9b8ee8; color:#fff; padding:10px 12px; text-align:left; font-size:12px; font-weight:700; border:none; position:sticky; top:0; z-index:1; }
 .info-table thead th:first-child { border-radius:8px 0 0 0; }
 .info-table thead th:last-child { border-radius:0 8px 0 0; }
-.info-table tbody td { padding:8px 12px; border-bottom:0.5px solid #dfe7f3; vertical-align:middle; line-height:1.25; background:#fff; word-break:break-word; }
-.info-table tbody tr:nth-child(even) td { background:#f3f6fb; }
-.info-table td.time-cell { width:20%; color:#2d5f9b; position:relative; padding-left:18px; }
-.info-table td.name-cell { width:29%; font-weight:700; color:#244a7f; }
+.info-table tbody td { padding:8px 12px; border-bottom:0.5px solid rgba(155,142,232,0.18); vertical-align:middle; line-height:1.25; background:#fff; word-break:break-word; }
+.info-table tbody tr:nth-child(even) td { background:rgba(155,142,232,0.07); }
+.info-table td.time-cell { width:20%; color:#6b62c8; position:relative; padding-left:18px; }
+.info-table td.name-cell { width:29%; font-weight:700; color:#3a3670; }
 .info-table td.type-cell { width:51%; }
-.info-table td.time-cell::before { content:''; position:absolute; left:2px; top:0; bottom:0; width:3px; background:var(--row-accent,#9cc5ff); }
-.info-pill { display:inline-block; max-width:100%; padding:4px 10px; border-radius:999px; font-weight:600; color:#244a7f; white-space:normal; }
+.info-table td.time-cell::before { content:''; position:absolute; left:2px; top:0; bottom:0; width:3px; background:var(--row-accent,#9b8ee8); }
+.info-pill { display:inline-block; max-width:100%; padding:4px 10px; border-radius:999px; font-weight:600; color:#3a3670; white-space:normal; border:0.5px solid var(--pill-border,rgba(155,142,232,0.35)); }
 .info-legend { display:flex; flex-wrap:wrap; gap:7px 16px; padding:10px 0 2px; align-items:center; }
-.info-legend-item { display:flex; align-items:center; gap:6px; font-size:11px; font-weight:600; color:#244a7f; }
+.info-legend-item { display:flex; align-items:center; gap:6px; font-size:11px; font-weight:600; color:#3a3670; }
 .info-legend-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
-.info-footer-note { flex-shrink:0; display:flex; justify-content:space-between; gap:12px; align-items:flex-end; padding-top:8px; margin-top:5px; border-top:0.5px solid #dfe7f3; }
-.info-note { font-size:10px; color:#7b8ca7; line-height:1.5; }
-.info-brand { font-size:11px; color:#5d84c8; font-weight:700; white-space:nowrap; }
+.info-footer-note { flex-shrink:0; display:flex; justify-content:space-between; gap:12px; align-items:flex-end; padding-top:8px; margin-top:5px; border-top:0.5px solid rgba(155,142,232,0.22); }
+.info-note { font-size:10px; color:#8f8a9e; line-height:1.5; }
+.info-brand { font-size:11px; color:#9b8ee8; font-weight:700; white-space:nowrap; }
+.info-table-wrap.compact .info-table { font-size:10.5px; }
+.info-table-wrap.compact .info-table thead th { padding:6px 9px; font-size:10.5px; }
+.info-table-wrap.compact .info-table tbody td { padding:4px 9px; line-height:1.15; }
+.info-table-wrap.compact .info-table td.time-cell { padding-left:14px; }
+.info-table-wrap.compact .info-pill { padding:2px 7px; font-size:10px; }
+.info-table-wrap.compact .info-legend { gap:4px 11px; padding:6px 0 1px; }
+.info-table-wrap.compact .info-legend-item { gap:4px; font-size:9.5px; }
+.info-table-wrap.compact .info-legend-dot { width:8px; height:8px; }
+.info-table-wrap.compact .info-footer-note { padding-top:4px; margin-top:3px; }
+.info-table-wrap.compact .info-note { font-size:8.5px; }
+.info-table-wrap.compact .info-brand { font-size:9.5px; }
+.info-table-wrap.dense .info-table { font-size:9.5px; }
+.info-table-wrap.dense .info-table thead th { padding:5px 7px; font-size:9.5px; }
+.info-table-wrap.dense .info-table tbody td { padding:3px 7px; line-height:1.1; }
+.info-table-wrap.dense .info-table td.time-cell { padding-left:12px; }
+.info-table-wrap.dense .info-pill { padding:1px 6px; font-size:9px; }
+.info-table-wrap.dense .info-legend { gap:3px 9px; padding-top:4px; }
+.info-table-wrap.dense .info-legend-item { font-size:8.5px; }
+.info-table-wrap.dense .info-footer-note { padding-top:3px; margin-top:2px; }
+.info-table-wrap.dense .info-note { font-size:8px; }
+.info-table-wrap.dense .info-brand { font-size:9px; }
 .table-col-editor { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; }
 .table-row-grid { display:grid; grid-template-columns:0.85fr 1.05fr 1.35fr 1.2fr auto; gap:4px; align-items:center; margin-bottom:4px; }
-.table-row-grid input { min-width:0; }
+.table-row-grid.no-category { grid-template-columns:0.85fr 1.05fr 1.55fr auto; }
+.table-row-grid input,.table-row-grid select { min-width:0; }
+.table-row-grid select { cursor:pointer; padding-right:20px; }
+.category-toggle-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px; }
+.category-toggle-label { display:flex; align-items:center; gap:6px; color:#3a3670; font-size:11px; cursor:pointer; }
+.category-toggle-label input { accent-color:#9b8ee8; }
+.add-category-btn { padding:5px 9px; border:0.5px solid rgba(155,142,232,0.35); border-radius:8px; background:rgba(255,255,255,0.55); color:#6b62c8; font-size:10px; cursor:pointer; }
+.category-color-list { display:flex; flex-direction:column; gap:5px; }
+.category-color-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px; background:rgba(255,255,255,0.46); border:0.5px solid rgba(155,142,232,0.25); border-radius:8px; }
+.category-color-name-input { flex:1; min-width:0; padding:4px 5px; border:0.5px solid transparent; border-radius:6px; background:transparent; color:#3a3670; font-size:11px; line-height:1.35; }
+.category-color-name-input:hover { border-color:rgba(155,142,232,0.25); background:rgba(255,255,255,0.45); }
+.category-color-name-input:focus { outline:none; border-color:#9b8ee8; background:#fff; }
+.category-color-input { width:34px; height:26px; padding:1px; border:0.5px solid rgba(155,142,232,0.35); border-radius:7px; background:#fff; cursor:pointer; flex-shrink:0; }
+.category-delete-btn { width:24px; height:24px; padding:0; border:none; border-radius:7px; background:rgba(224,155,191,0.2); color:#c06f99; font-size:11px; cursor:pointer; flex-shrink:0; }
 @media (max-width:680px){
   .info-table { font-size:10px; }
   .info-table thead th,.info-table tbody td { padding:6px 7px; }
@@ -243,7 +284,9 @@ input:focus,select:focus { border-color:#9b8ee8; box-shadow:0 0 0 2px rgba(155,1
           <div class="chart-sub" id="outSub"></div>
           <div class="canvas-wrap" id="canvasWrap"><canvas id="mainChart"></canvas></div>
           <div class="extra-legend" id="extraLegend"></div>
-          <div class="chart-footer"><div class="source-block">
+          <div class="chart-footer">
+            <div class="note-line" id="outNote"></div>
+            <div class="source-block">
             <div class="source-line" id="outSource"></div>
             <div class="brand-line" id="outBrand"></div>
           </div></div>
@@ -290,7 +333,7 @@ input:focus,select:focus { border-color:#9b8ee8; box-shadow:0 0 0 2px rgba(155,1
 <script>
 const COLORS=['#9b8ee8','#e09bbf','#88b8e8','#f0b86e','#6b62c8','#7ec8b8','#c49ee0','#e8c88e'];
 const POS='#9b8ee8', NEG='#e09bbf';
-let chartInst=null, currentType='line';
+let chartInst=null, currentType='line', currentRatio='4:3';
 let importedHeaders=[], importedRows=[];
 
 // ── DRAWER ─────────────────────────────────────
@@ -321,11 +364,24 @@ const RATIO_MAP={
   '3:4':{pad:'133.33%',label:'3:4（竖版）· 手机阅读 / 小红书风格'},
 };
 function setRatio(r){
+  currentRatio=r;
   document.querySelectorAll('.ratio-btn').forEach(b=>b.classList.remove('active'));
   ['r-','mr-'].forEach(p=>{ const el=document.getElementById(p+r); if(el) el.classList.add('active'); });
-  document.getElementById('ratioBox').style.paddingBottom=RATIO_MAP[r].pad;
-  document.getElementById('ratioHint').textContent='当前比例：'+RATIO_MAP[r].label;
+  applyRatioLayout();
   setTimeout(()=>{ if(chartInst) chartInst.resize(); },80);
+}
+function applyRatioLayout(){
+  const box=document.getElementById('ratioBox');
+  box.style.setProperty('--ratio-pad',RATIO_MAP[currentRatio].pad);
+  if(currentType==='table'){
+    box.classList.add('table-mode');
+    box.style.paddingBottom='0';
+    document.getElementById('ratioHint').textContent='当前比例基础：'+currentRatio+' · 表格较长时自动增高，导出显示全部内容';
+  }else{
+    box.classList.remove('table-mode');
+    box.style.paddingBottom=RATIO_MAP[currentRatio].pad;
+    document.getElementById('ratioHint').textContent='当前比例：'+RATIO_MAP[currentRatio].label;
+  }
 }
 
 // ── EXPORT ─────────────────────────────────────
@@ -366,7 +422,7 @@ const DEFAULTS={
   pie:{title:'中国互联网广告市场份额',sub:'2024 年全年',yUnit:'%',source:'艾瑞咨询',brand:'降噪 NoNoise 整理',rows:[['字节系',38],['阿里系',22],['腾讯系',18],['百度系',12],['其他',10]]},
   donut:{title:'用户时长分布',sub:'日均使用时长占比',yUnit:'%',source:'QuestMobile',brand:'降噪 NoNoise 整理',rows:[['短视频',42],['社交',25],['游戏',15],['资讯',10],['其他',8]]},
   stacked:{title:'三大视频平台收入结构',sub:'单位：亿元',yUnit:'亿',yMin:0,yMax:800,source:'各公司财报',brand:'降噪 NoNoise 整理',rows:[['爱奇艺','会员','广告','其他',280,120,40],['优酷','会员','广告','其他',210,140,30],['B站','会员','广告','其他',120,180,90]]},
-  table:{title:'蚂蚁近两年在具身智能领域的投资布局',sub:'',source:'数据整理源自公开报道，为不完全统计',brand:'制图：降噪NoNoise',columns:['首次投资时间','公司名称','类型'],rows:[['2024年9月','星海图','机器人本体+大脑','机器人本体'],['2025年4月','星尘智能','绳驱人形机器人','机器人本体'],['2025年5月','宇树科技','人形机器人','机器人本体'],['2025年6月','钛虎机器人','关节模组','核心零部件'],['2025年6月','灵心巧手','灵巧手','核心零部件'],['2025年9月','首形科技','仿人机器人','机器人本体'],['2026年2月','大晓机器人','世界模型','世界模型 / 通用智能'],['2026年5月','光轮智能','物理AI数据与评测基础设施','数据与评测基础设施'],['2026年5月','零零无限科技','机器视觉解决方案','解决方案'],['2026年6月','简智机器人','高精度多模态数据与评测基础设施','数据与评测基础设施'],['2026年7月','自然意志','通用智能','世界模型 / 通用智能'],['2026年7月','乐享科技','家庭消费级人形机器人','机器人本体'],['2026年8月','戴盟机器人','触觉数据','数据与评测基础设施'],['2026年8月','逆矩阵科技','世界模型','世界模型 / 通用智能'],['2026年9月','圃清智能','物理AI解决方案','解决方案']]},
+  table:{title:'蚂蚁近两年在具身智能领域的投资布局',sub:'',note:'数据整理源自公开报道，为不完全统计',source:'',brand:'制图：降噪NoNoise',useCategories:true,categoryColors:{},columns:['首次投资时间','公司名称','类型'],rows:[['2024年9月','星海图','机器人本体+大脑','机器人本体'],['2025年4月','星尘智能','绳驱人形机器人','机器人本体'],['2025年5月','宇树科技','人形机器人','机器人本体'],['2025年6月','钛虎机器人','关节模组','核心零部件'],['2025年6月','灵心巧手','灵巧手','核心零部件'],['2025年9月','首形科技','仿人机器人','机器人本体'],['2026年2月','大晓机器人','世界模型','世界模型 / 通用智能'],['2026年5月','光轮智能','物理AI数据与评测基础设施','数据与评测基础设施'],['2026年5月','零零无限科技','机器视觉解决方案','解决方案'],['2026年6月','简智机器人','高精度多模态数据与评测基础设施','数据与评测基础设施'],['2026年7月','自然意志','通用智能','世界模型 / 通用智能'],['2026年7月','乐享科技','家庭消费级人形机器人','机器人本体'],['2026年8月','戴盟机器人','触觉数据','数据与评测基础设施'],['2026年8月','逆矩阵科技','世界模型','世界模型 / 通用智能'],['2026年9月','圃清智能','物理AI解决方案','解决方案']]},
   scatter:{title:'营收 vs 利润率',sub:'2024 年财报数据',yUnit:'%',xUnit:'亿',source:'各公司财报',brand:'降噪 NoNoise 整理',rows:[['腾讯',3200,32],['阿里',2400,18],['美团',800,12],['B站',240,5],['快手',1200,8],['百度',1200,15]]},
   bubble:{title:'用户规模 · 增速 · 市值',sub:'气泡大小 = 市值规模',yUnit:'%',xUnit:'亿',source:'各公司财报',brand:'降噪 NoNoise 整理',rows:[['腾讯',13.5,5,35000],['阿里',10.0,8,12000],['字节',8.0,15,0],['B站',1.0,12,600],['快手',4.0,10,3500]]},
 };
@@ -392,8 +448,11 @@ function handleFile(file){
     importedHeaders=raw[0].map(h=>String(h));
     importedRows=raw.slice(1).filter(r=>r.some(c=>c!==''));
     if(currentType==='table' && importedHeaders.length>=3){
+      const hasCategory=importedHeaders.length>=4 && importedRows.some(r=>String(r[3]??'').trim()!=='');
       state.columns=importedHeaders.slice(0,3);
-      state.rows=importedRows.map(r=>[String(r[0]??''),String(r[1]??''),String(r[2]??''),String(r[3]??r[2]??'其他')]);
+      state.useCategories=hasCategory;
+      state.rows=importedRows.map(r=>[String(r[0]??''),String(r[1]??''),String(r[2]??''),hasCategory?String(r[3]??''):'']);
+      state.categoryColors={};
       buildConfig(); render(); showToast('✓ 表格数据已导入');
       return;
     }
@@ -447,6 +506,7 @@ function getCfgHTML(mapId){
   <table class="data-table"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}<th></th></tr></thead><tbody id="cf-rows">${(state.rows||[]).map((r,i)=>mkRow(r,i,cols)).join('')}</tbody></table>
   <button class="add-btn" onclick="addRow()">+ 添加行</button>
   <div class="sec-title">来源署名</div>
+  <div class="field"><label>注（显示在左下角）</label><input type="text" id="cf-note" value="${state.note||''}"/></div>
   <div class="field"><label>数据来源</label><input type="text" id="cf-source" value="${state.source||''}"/></div>
   <div class="field"><label>署名</label><input type="text" id="cf-brand" value="${state.brand||''}"/></div>`;
 }
@@ -467,6 +527,7 @@ function getMLCfgHTML(mapId){
   ${(state.series||[]).map((s,si)=>`<div class="ser-block"><div class="ser-hd"><div class="cdot" style="background:${s.color}"></div><input type="text" value="${s.name}" onchange="state.series[${si}].name=this.value"/><button class="del-btn" onclick="delSeries(${si})">删</button></div><table class="data-table"><thead><tr><th>期间</th><th>数值</th></tr></thead><tbody>${(state.xLabels||[]).map((xl,xi)=>`<tr><td><input type="text" value="${xl}" onchange="updateXL(${xi},this.value)"/></td><td><input type="number" value="${s.values[xi]??0}" onchange="state.series[${si}].values[${xi}]=parseFloat(this.value)||0"/></td></tr>`).join('')}</tbody></table></div>`).join('')}
   <button class="add-ser" onclick="addSeries()">+ 添加系列</button>
   <div class="sec-title">来源署名</div>
+  <div class="field"><label>注（显示在左下角）</label><input type="text" id="cf-note" value="${state.note||''}"/></div>
   <div class="field"><label>数据来源</label><input type="text" id="cf-source" value="${state.source||''}"/></div>
   <div class="field"><label>署名</label><input type="text" id="cf-brand" value="${state.brand||''}"/></div>`;
 }
@@ -474,6 +535,9 @@ function getMLCfgHTML(mapId){
 
 function getTableCfgHTML(){
   const cols=state.columns||['时间','名称','类型'];
+  const useCategories=state.useCategories!==false;
+  ensureTableCategoryColors();
+  const cats=getTableCategories();
   return `<div class="sec-title">导入 Excel / CSV</div>
   <div class="import-zone" onclick="document.getElementById('fileInput').click()" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="event.preventDefault();this.classList.remove('dragover');handleFile(event.dataTransfer.files[0])">
     <div class="import-icon">📂</div><div class="import-label">点击上传 或 拖拽到这里</div><div class="import-hint">前3列作为表格内容，第4列可作为分类</div>
@@ -485,11 +549,16 @@ function getTableCfgHTML(){
   <div class="sec-title">表头</div>
   <div class="table-col-editor">${cols.map((c,i)=>`<input type="text" value="${c}" onchange="state.columns[${i}]=this.value"/>`).join('')}</div>
   <div class="sec-title">表格数据</div>
-  <div style="font-size:10px;color:#b0aad8;margin-bottom:5px;">时间 / 名称 / 类型 / 分类（分类用于颜色与图例）</div>
-  <div id="cf-table-rows">${(state.rows||[]).map((r,i)=>`<div class="table-row-grid"><input type="text" value="${r[0]??''}" onchange="updateRow(${i},0,this.value)"/><input type="text" value="${r[1]??''}" onchange="updateRow(${i},1,this.value)"/><input type="text" value="${r[2]??''}" onchange="updateRow(${i},2,this.value)"/><input type="text" value="${r[3]??''}" onchange="updateRow(${i},3,this.value)"/><button class="del-btn" onclick="delRow(${i})">删</button></div>`).join('')}</div>
+  <div style="font-size:10px;color:#b0aad8;margin-bottom:5px;">${useCategories?'时间 / 名称 / 类型 / 分类（分类为可选项）':'时间 / 名称 / 类型'}</div>
+  <div id="cf-table-rows">${(state.rows||[]).map((r,i)=>`<div class="table-row-grid${useCategories?'':' no-category'}"><input type="text" value="${r[0]??''}" onchange="updateRow(${i},0,this.value)"/><input type="text" value="${r[1]??''}" onchange="updateRow(${i},1,this.value)"/><input type="text" value="${r[2]??''}" onchange="updateRow(${i},2,this.value)"/>${useCategories?`<select aria-label="分类" onchange="updateRow(${i},3,this.value)"><option value="">未分类</option>${cats.map(cat=>`<option value="${escapeHTML(cat)}" ${String(r[3]??'').trim()===cat?'selected':''}>${escapeHTML(cat)}</option>`).join('')}</select>`:''}<button class="del-btn" onclick="delRow(${i})">删</button></div>`).join('')}</div>
   <button class="add-btn" onclick="addRow()">+ 添加行</button>
+  <div class="sec-title">分类配色</div>
+  <div class="category-toggle-row"><label class="category-toggle-label"><input type="checkbox" ${useCategories?'checked':''} onchange="toggleTableCategories(this.checked)"/>启用分类配色</label>${useCategories?`<button class="add-category-btn" onclick="addTableCategory()">+ 添加分类</button>`:''}</div>
+  <div style="font-size:10px;color:#b0aad8;margin-bottom:6px;">${useCategories?'分类数量不限，名称、颜色都可以修改或删除':'关闭后使用统一颜色，不显示分类图例'}</div>
+  ${useCategories?`<div class="category-color-list">${cats.map(cat=>{const key=encodeURIComponent(cat).replace(/'/g,'%27');return `<div class="category-color-row"><input class="category-color-name-input" type="text" value="${escapeHTML(cat)}" onchange="renameTableCategory(decodeURIComponent('${key}'),this.value)" onkeydown="if(event.key==='Enter')this.blur()" title="修改分类名称"/><input class="category-color-input" type="color" value="${state.categoryColors[cat]}" oninput="setTableCategoryColor(decodeURIComponent('${key}'),this.value)" title="设置 ${escapeHTML(cat)} 的颜色"/><button class="category-delete-btn" onclick="deleteTableCategory(decodeURIComponent('${key}'))" title="删除分类">删</button></div>`}).join('')}</div>`:''}
   <div class="sec-title">来源署名</div>
-  <div class="field"><label>注释 / 数据来源</label><input type="text" id="cf-source" value="${state.source||''}"/></div>
+  <div class="field"><label>注（显示在左下角）</label><input type="text" id="cf-note" value="${state.note||''}"/></div>
+  <div class="field"><label>数据来源</label><input type="text" id="cf-source" value="${state.source||''}"/></div>
   <div class="field"><label>署名</label><input type="text" id="cf-brand" value="${state.brand||''}"/></div>`;
 }
 
@@ -506,9 +575,17 @@ function mkRow(r,i,cols){
   const cells=Array.from({length:cols},(_,c)=>{ const isNum=(cols===2&&c===1)||(cols>2&&c>=cols-(cols===5?2:cols===7?3:cols-1)); return `<td><input type="${isNum?'number':'text'}" value="${r[c]??''}" onchange="updateRow(${i},${c},this.value)"/></td>`; });
   return `<tr>${cells.join('')}<td><button class="del-btn" onclick="delRow(${i})">删</button></td></tr>`;
 }
-function updateRow(i,c,v){ state.rows[i][c]=v===''||isNaN(parseFloat(v))?v:parseFloat(v); }
+function updateRow(i,c,v){
+  if(currentType==='table'){
+    state.rows[i][c]=v;
+    if(c===3){ ensureTableCategoryColors(); buildConfig(); }
+    render();
+    return;
+  }
+  state.rows[i][c]=v===''||isNaN(parseFloat(v))?v:parseFloat(v);
+}
 function updateXL(xi,v){ state.xLabels[xi]=v; buildConfig(); }
-function addRow(){ if(currentType==='table'){ state.rows.push(['','','','其他']); buildConfig(); render(); return; } const cols=currentType==='bar_group'?5:currentType==='stacked'?7:currentType==='bubble'?4:currentType==='scatter'?3:2; state.rows.push(Array.from({length:cols},(_,i)=>i===0?'':0)); buildConfig(); render(); }
+function addRow(){ if(currentType==='table'){ const firstCat=state.useCategories!==false?(getTableCategories()[0]||''):''; state.rows.push(['','','',firstCat]); buildConfig(); render(); return; } const cols=currentType==='bar_group'?5:currentType==='stacked'?7:currentType==='bubble'?4:currentType==='scatter'?3:2; state.rows.push(Array.from({length:cols},(_,i)=>i===0?'':0)); buildConfig(); render(); }
 function delRow(i){ if((state.rows||[]).length<=1)return; state.rows.splice(i,1); buildConfig(); render(); }
 function addSeries(){ state.series.push({name:'新系列',color:COLORS[state.series.length%COLORS.length],values:Array((state.xLabels||[]).length).fill(0)}); buildConfig(); render(); }
 function delSeries(i){ if(state.series.length<=1)return; state.series.splice(i,1); buildConfig(); render(); }
@@ -518,7 +595,7 @@ function readConfig(){
   state.title=g('cf-title'); state.sub=g('cf-sub');
   state.yUnit=g('cf-yunit')||''; state.xUnit=g('cf-xunit')||'';
   state.yMin=parseFloat(g('cf-ymin'))||0; state.yMax=parseFloat(g('cf-ymax'))||100;
-  state.source=g('cf-source'); state.brand=g('cf-brand');
+  state.note=g('cf-note'); state.source=g('cf-source'); state.brand=g('cf-brand');
   if(currentType==='table') return;
   if(currentType!=='multiline'){
     const tbody=document.getElementById('cf-rows');
@@ -531,23 +608,103 @@ const axOpts=(yUnit,yMin,yMax,isH)=>{ const xA={grid:{display:false},ticks:{colo
 function setLeg(items,line=false){ document.getElementById('extraLegend').innerHTML=`<div class="${line?'leg':'wf-note'}">${items.map(([c,n])=>`<div class="${line?'leg-item':'wf-item'}"><div class="${line?'leg-line':'leg-sq'}" style="background:${c}"></div>${n}</div>`).join('')}</div>`; }
 
 
-const TABLE_CAT_COLORS=['#9cc5ff','#74a9e8','#c7b7ff','#9f8ce8','#dbe9fb','#b7d9f7','#d9c8ff','#a9c7ee'];
+const TABLE_CAT_COLORS=['#9b8ee8','#e09bbf','#88b8e8','#f0b86e','#6b62c8','#7ec8b8','#c49ee0','#e8c88e'];
+function getTableCategories(){
+  if(state.useCategories===false) return [];
+  const cats=[];
+  (state.rows||[]).forEach(r=>{ const cat=String(r[3]||'').trim(); if(cat&&!cats.includes(cat)) cats.push(cat); });
+  Object.keys(state.categoryColors||{}).forEach(cat=>{ if(cat&&!cats.includes(cat)) cats.push(cat); });
+  return cats;
+}
+function ensureTableCategoryColors(){
+  if(!state.categoryColors) state.categoryColors={};
+  getTableCategories().forEach((cat,i)=>{ if(!state.categoryColors[cat]) state.categoryColors[cat]=TABLE_CAT_COLORS[i%TABLE_CAT_COLORS.length]; });
+}
+function setTableCategoryColor(cat,color){
+  if(!state.categoryColors) state.categoryColors={};
+  state.categoryColors[cat]=color;
+  render();
+}
+function toggleTableCategories(enabled){
+  readConfig();
+  state.useCategories=!!enabled;
+  if(state.useCategories && getTableCategories().length===0){
+    if(!state.categoryColors) state.categoryColors={};
+    state.categoryColors['分类1']=TABLE_CAT_COLORS[0];
+  }
+  buildConfig();
+  render();
+}
+function addTableCategory(){
+  readConfig();
+  state.useCategories=true;
+  if(!state.categoryColors) state.categoryColors={};
+  const existing=new Set(getTableCategories());
+  let n=1,name='新分类';
+  while(existing.has(name)){ n+=1; name='新分类'+n; }
+  state.categoryColors[name]=TABLE_CAT_COLORS[existing.size%TABLE_CAT_COLORS.length];
+  buildConfig();
+  render();
+  showToast('✓ 已添加分类');
+}
+function deleteTableCategory(cat){
+  readConfig();
+  (state.rows||[]).forEach(r=>{
+    if(String(r[3]||'').trim()===cat) r[3]='';
+  });
+  if(state.categoryColors) delete state.categoryColors[cat];
+  buildConfig();
+  render();
+  showToast('✓ 分类已删除');
+}
+function renameTableCategory(oldCat,newCat){
+  readConfig();
+  newCat=String(newCat||'').trim();
+  if(!newCat){
+    showToast('分类名称不能为空');
+    buildConfig();
+    return;
+  }
+  if(newCat===oldCat) return;
+  if(!state.categoryColors) state.categoryColors={};
+  const oldColor=state.categoryColors[oldCat];
+  const alreadyExists=Object.prototype.hasOwnProperty.call(state.categoryColors,newCat);
+  (state.rows||[]).forEach(r=>{
+    if(String(r[3]||'').trim()===oldCat) r[3]=newCat;
+  });
+  if(!alreadyExists && oldColor) state.categoryColors[newCat]=oldColor;
+  delete state.categoryColors[oldCat];
+  ensureTableCategoryColors();
+  buildConfig();
+  render();
+  showToast(alreadyExists?'✓ 分类已合并':'✓ 分类名称已更新');
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
 function renderInfoTable(){
   const rows=state.rows||[];
   const cols=state.columns||['时间','名称','类型'];
-  const cats=[]; rows.forEach(r=>{const c=String(r[3]||'其他'); if(!cats.includes(c)) cats.push(c);});
-  const colorMap={}; cats.forEach((c,i)=>colorMap[c]=TABLE_CAT_COLORS[i%TABLE_CAT_COLORS.length]);
-  const counts={}; cats.forEach(c=>counts[c]=0); rows.forEach(r=>counts[String(r[3]||'其他')]=(counts[String(r[3]||'其他')]||0)+1);
-  const html=`<div class="info-table-wrap"><div class="info-table-box"><table class="info-table"><thead><tr><th style="width:20%">${cols[0]||''}</th><th style="width:29%">${cols[1]||''}</th><th style="width:51%">${cols[2]||''}</th></tr></thead><tbody>${rows.map(r=>{const cat=String(r[3]||'其他'),c=colorMap[cat];return `<tr><td class="time-cell" style="--row-accent:${c}">${r[0]??''}</td><td class="name-cell">${r[1]??''}</td><td class="type-cell"><span class="info-pill" style="background:${c}">${r[2]??''}</span></td></tr>`}).join('')}</tbody></table></div><div class="info-legend">${cats.map(c=>`<div class="info-legend-item"><span class="info-legend-dot" style="background:${colorMap[c]}"></span>${c} ${counts[c]}家</div>`).join('')}</div><div class="info-footer-note"><div class="info-note">${state.source?'注：'+state.source:''}</div><div class="info-brand">${state.brand||''}</div></div></div>`;
+  const densityClass=rows.length>28?' dense':rows.length>18?' compact':'';
+  const useCategories=state.useCategories!==false;
+  const cats=getTableCategories();
+  ensureTableCategoryColors();
+  const colorMap=state.categoryColors;
+  const counts={}; cats.forEach(c=>counts[c]=0); rows.forEach(r=>{const cat=String(r[3]||'').trim();if(cat&&Object.prototype.hasOwnProperty.call(counts,cat))counts[cat]+=1;});
+  const defaultColor=TABLE_CAT_COLORS[0];
+  const legend=useCategories&&cats.length?`<div class="info-legend">${cats.map(c=>`<div class="info-legend-item"><span class="info-legend-dot" style="background:${colorMap[c]}"></span>${c} ${counts[c]}家</div>`).join('')}</div>`:'';
+  const html=`<div class="info-table-wrap${densityClass}"><div class="info-table-box"><table class="info-table"><thead><tr><th style="width:20%">${cols[0]||''}</th><th style="width:29%">${cols[1]||''}</th><th style="width:51%">${cols[2]||''}</th></tr></thead><tbody>${rows.map(r=>{const cat=String(r[3]||'').trim(),c=useCategories&&cat&&colorMap[cat]?colorMap[cat]:defaultColor;return `<tr><td class="time-cell" style="--row-accent:${c}">${r[0]??''}</td><td class="name-cell">${r[1]??''}</td><td class="type-cell"><span class="info-pill" style="background:${c}33;--pill-border:${c}66">${r[2]??''}</span></td></tr>`}).join('')}</tbody></table></div>${legend}</div>`;
   document.getElementById('canvasWrap').innerHTML=html;
   document.getElementById('extraLegend').innerHTML='';
-  document.querySelector('.chart-footer').style.display='none';
+  document.querySelector('.chart-footer').style.display='flex';
 }
 
 function render(){
   readConfig();
+  applyRatioLayout();
   document.getElementById('outTitle').textContent=state.title;
   document.getElementById('outSub').textContent=state.sub;
+  document.getElementById('outNote').textContent=state.note?'注：'+state.note:'';
   document.getElementById('outSource').textContent=state.source?'数据来源：'+state.source:'';
   document.getElementById('outBrand').textContent=state.brand;
   document.getElementById('extraLegend').innerHTML='';
